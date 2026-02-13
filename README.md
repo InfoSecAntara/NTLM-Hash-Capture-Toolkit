@@ -99,7 +99,7 @@ After capturing hashes (e.g., from Capture-NTLM-Hashes.ps1), use Hashcat:
 hashcat -m 5600 captured_hashes.txt rockyou.txt
 ```
 
-📚 Detailed Script Usage
+## 📚 Detailed Script Usage
 1. Get-NTLMHashes.ps1
 ```
 SYNTAX
@@ -168,7 +168,7 @@ Crack offline:
 hashcat -m 5600 captured_hashes.txt rockyou.txt
 ```
 
-🧰 External Tools Integration
+## 🧰 External Tools Integration
 | Tool | Purpose | Integration |
 |------|---------|-------------|
 | **Impacket** | Offline hash extraction | `secretsdump.py -sam sam.save -system system.save LOCAL` |
