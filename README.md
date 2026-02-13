@@ -15,6 +15,7 @@
 
 | Script | Privilege Required | Primary Use Case |
 |--------|--------------------|------------------|
+| `Audit-NTLM-Usage.ps1` | **None (Low privilege)** | Enable NTLM audit logging, collect recent NTLM authentication events, and export detailed logs for review. |
 | `Get-NTLMHashes.ps1` | **High (Admin/Domain Admin)** | Extract SAM, NTDS.dit, or LSASS memory for offline hash extraction. |
 | `Get-NTLM-LowPriv.ps1` | **None (Low privilege)** | Hunt for credentials in files/registry, generate network listeners, and guide LLMNR/NBT-NS poisoning. |
 | `Capture-NTLM-Hashes.ps1` | **None (may require admin for sniffing)** | Real‑time capture of NetNTLMv2 hashes via HTTP listener and network sniffing. |
@@ -149,6 +150,21 @@ SYNTAX
 PARAMETERS
     -OutputPath    Custom output directory (default: ".\NTLM_Results")
 Runs a fast, focused scan of user files and registry. Outputs two CSV files: File_Findings.csv and Registry_Findings.csv.
+
+5. Audit-NTLM-Usage.ps1 – NTLM Event Logging & Analysis
+
+### Local audit
+```
+SYNTAX
+.\Audit-NTLM-Usage.ps1 -ExportFormat CSV -OutputPath ".\NTLM_Audit.csv"
+```
+
+### Remote audit on multiple computers
+```
+SYNTAX
+.\Audit-NTLM-Usage.ps1 -ComputerName "PC01", "PC02" -DaysBack 7 -ExportFormat HTML
+```
+This script enables NTLM audit logging on the local machine (or remote computers), collects recent NTLM authentication events (Event ID 4624 with Logon Type 3 and NTLM authentication package), and exports the details to a structured file for review. It’s an essential first step for blue teams and penetration testers to understand NTLM usage in the environment before attempting hash capture.
 
 ## 🧪 Lab Testing Scenario
 Attacker VM (Windows, no admin needed):
